@@ -2,6 +2,7 @@ The text_analyzer uses the following:
 
 * Language: Ruby version 2.7.2
 * Web framework: Sinatra version 2.1.0
+* Template language to render HTML: Embedded Ruby (ERB)
 * Web server: Puma 5.2.2
 * Deployment option: https://heroku.com[Heroku] version heroku/7.52.0 darwin-x64 node-v12.21.0
 * Source code stored on: GitHub
