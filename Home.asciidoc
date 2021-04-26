@@ -4,9 +4,11 @@ The text_analyzer uses the following:
 * Web framework: Sinatra version 2.1.0
 * Template language to render HTML: Embedded Ruby (ERB)
 * Web server: Puma 5.2.2
+* Internationalization tool: Ruby https://github.com/ruby-i18n/i18n[i18n] version 1.8.10
 * Deployment option: https://heroku.com[Heroku] version heroku/7.52.0 darwin-x64 node-v12.21.0
 * Source code stored on: GitHub
 * Background image: beautiful photo from https://unsplash.com/photos/h0Vxgz5tyXA[Unsplash] by Keith Misner (apparently filmed on Canon EOS 5D Mark III)
+* Primary font family: Monaco by Susan Kare and Kris Holmes
 * My hardware: MacBook Air M1 2020 (macOS Big Sur 11.2.3) 
 * Editing tool: CotEditor 4.0.2
 * This text is written using AsciiDoc syntax
