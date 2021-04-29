@@ -1,0 +1,5 @@
+h3=. 27.04.2021
+
+* Tried plural rules
+
+bc. <%= I18n.t :word, :count => frequent_count.length %>
