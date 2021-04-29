@@ -1,5 +1,42 @@
+h3=. 28.04.2021
+
+Fix. @you@ and @you?@ were counted as different words, which is a huge mistake. This was important for finding unique words.
+So, I have to remove all punctuation marks and keep only letters and digits.
+
+bc. #hello_world.rb
+    str = params[:text].to_s
+    str.gsub!(/[-]/, ' ') # Replace all hyphens with whitespaces for phrases like "Comment-allez vous?"
+    str.gsub!(/[^a-zA-Zа-яА-Я0-9éèêëîïôùûüÿàœçÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸ ]/, '')    # keep only English, French, and Russian letters and digits
+
 h3=. 27.04.2021
 
 * Tried plural rules
 
-bc. <%= I18n.t :word, :count => frequent_count.length %>
+bc.. #stats.erb
+<%= I18n.t :word, :count => frequent_count.length %>
+
+#locales/en.yaml
+  word:
+      one: "Most frequent word"
+      other: "Most frequent words"
+
+p. The "I18n documentation":https://www.rubydoc.info/github/svenfuchs/i18n/master/I18n%2FBase:translate helped a lot. 
+
+* Added a route for empty text box: we want to analyze some text, so should display an error when the text box is empty.
+Let's add a condition to the main @stats@ route:
+
+bc. # hello_world.rb
+    str = params[:text].to_s
+     if str.length == 0
+       erb :error_empty 
+     else
+    # main part of the route...
+
+
+And then, the template for the @error_empty@ page we mention above.
+
+bc. #error_empty.erb
+<h1>No text to analyze 👀</h1>
+<form method="GET" action="/home">
+    <input type="submit" value="<%= I18n.t('back') %>" class="button">
+</form>
