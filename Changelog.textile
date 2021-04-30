@@ -1,3 +1,24 @@
+h3=. 30.04.2021
+
+h5=. Favicon
+
+A small but important change: added a favicon. I've got an image of a raccoon from "Flaticon":https://www.flaticon.com and generator the set of favicons using "realfavicongenerator":https://realfavicongenerator.net.
+
+h5=. Partials
+
+I wanted all the templates (there are three of them so far: @index.erb@, @stats.erb@, and @error_empty.erb@) to use the same favicon and stylesheets. From Jekyll, I remember the concept of partials and tried to use them in @<head>@. A very short explanation from "Sinatra FAQ":http://sinatrarb.com/faq.html#partials:
+
+bq. Since Sinatra 1.1, you can use the same calls for partials you use in the routes:
+<%= erb :mypartial %>
+
+So I created the @views/header.erb@ file with all needed tags and referenced to it in all other ERB files:
+
+bc. <head>
+<%= erb :header %>
+</head>
+
+Maybe, I'll later find a way to make a "default" head for all ERB files in order not to repeat this ↑.
+
 h3=. 28.04.2021
 
 Fix. @you@ and @you?@ were counted as different words, which is a huge mistake. This was important for finding unique words.
