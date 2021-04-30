@@ -2,7 +2,7 @@ h3=. 30.04.2021
 
 h5=. Favicon
 
-A small but important change: added a favicon. I've got an image of a raccoon from "Flaticon":https://www.flaticon.com and generator the set of favicons using "realfavicongenerator":https://realfavicongenerator.net.
+A small but important change: added a favicon. I've got an image of a raccoon from "Flaticon":https://www.flaticon.com and generated the set of favicons using "realfavicongenerator":https://realfavicongenerator.net.
 
 h5=. Partials
 
