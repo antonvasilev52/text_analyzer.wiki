@@ -1,10 +1,49 @@
+h3=. 05.05.2021
+
+h4=. Count sentences
+
+Added a new statistical parameter: number of sentences and average number of words per sentences. Sentence splitting is very rough (dots, exclamation marks, and question marks), so words like @Mr. Doe@ would be split into two sentences. Must improve it later.
+
+bc.     sentences_array = str.split(/[.!?]/) # Get array of sentences (very roughly)
+    words_in_sentences = [] # empty array to store the number of words in each sentence
+    sentences_array.each { |kek| words_in_sentences << (kek.split).length } # Get the number of words in each sentence
+    average_sentence_length = words_in_sentences.sum / words_in_sentences.length.to_f 
+
+h4=. Punctuation checkbox
+
+To make the @stats@ page more compact, I put the punctuation and sentence statistics into @<details>@ tags, creating sections that can be opened and closed by users.
+I also added the *Count punctuation marks* checkbox on the main page: if it is selected, the *Punctuation* section will be displayed.
+
+bc.   #views/index.erb
+<input type="checkbox" id="punctuation" name="count_dots" value="1" checked = "true">
+  <label for="punctuation"> Count punctuation marks</label> <br><br>
+
+Apparently, when the checkbox is selected, it passes the @value@ ("1" in this example), so we can use it as a condition to display or hide punctuation info in @stats.erb@:
+
+bc. #views/stats.erb
+<% if @count_dots == "1" %>
+ <details>
+   <summary>Punctuation</summary>
+<% if comma == 1 %>
+ <p>You used <%= comma %> comma.</p>
+ <% else %>
+<p>You used <%= comma %> commas.</p>
+<% end %>
+<% if period == 1 %>
+<p>You used <%= period %> period.</p>
+ <% else %>
+ <p>You used <%= period %> periods.</p>
+ <% end %>
+<details>
+<% end %>
+
 h3=. 30.04.2021
 
-h5=. Favicon
+h4=. Favicon
 
 A small but important change: added a favicon. I've got an image of a raccoon from "Flaticon":https://www.flaticon.com and generated the set of favicons using "realfavicongenerator":https://realfavicongenerator.net.
 
-h5=. Partials
+h4=. Partials
 
 I wanted all the templates (there are three of them so far: @index.erb@, @stats.erb@, and @error_empty.erb@) to use the same favicon and stylesheets. From Jekyll, I remember the concept of partials and tried to use them in @<head>@. A very short explanation from "Sinatra FAQ":http://sinatrarb.com/faq.html#partials:
 
