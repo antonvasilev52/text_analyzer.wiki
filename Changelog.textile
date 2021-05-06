@@ -15,7 +15,7 @@ To make the @stats@ page more compact, I put the punctuation and sentence statis
 I also added the *Count punctuation marks* checkbox on the main page: if it is selected, the *Punctuation* section will be displayed.
 
 bc.   #views/index.erb
-<input type="checkbox" id="punctuation" name="count_dots" value="1" checked = "true">
+  <input type="checkbox" id="punctuation" name="count_dots" value="1" checked = "true">
   <label for="punctuation"> Count punctuation marks</label> <br><br>
 
 Apparently, when the checkbox is selected, it passes the @value@ ("1" in this example), so we can use it as a condition to display or hide punctuation info in @stats.erb@:
@@ -24,17 +24,17 @@ bc. #views/stats.erb
 <% if @count_dots == "1" %>
  <details>
    <summary>Punctuation</summary>
-<% if comma == 1 %>
- <p>You used <%= comma %> comma.</p>
- <% else %>
-<p>You used <%= comma %> commas.</p>
-<% end %>
-<% if period == 1 %>
-<p>You used <%= period %> period.</p>
- <% else %>
- <p>You used <%= period %> periods.</p>
- <% end %>
-<details>
+   <% if comma == 1 %>
+    <p>You used <%= comma %> comma.</p>
+   <% else %>
+     <p>You used <%= comma %> commas.</p>
+   <% end %>
+   <% if period == 1 %>
+     <p>You used <%= period %> period.</p>
+   <% else %>
+     <p>You used <%= period %> periods.</p>
+   <% end %>
+ <details>
 <% end %>
 
 h3=. 30.04.2021
