@@ -1,3 +1,22 @@
+h3=. 06.05.2021
+
+h4=. Styling checkboxes
+
+Styling checkboxes is not that as its style is based on the user agent defaults. There are many solutions such as removing the default look (@-webkit-appearance: none@ or smith similar) and drawing a custom checkbox.
+I wanted the checkbox to be of any color similar to the current brownish background: "Driftwood":https://hexcolor.co/hex/b08257, "Tumbleweed":https://www.htmlcsscolor.com/hex/E2AC8F, or "Roman Coffee":https://www.htmlcsscolor.com/hex/7D6757. The size can be also improved later. For now, I used something simple:
+
+bc. #public/css/main.css
+input[checked="true"]{
+     filter: sepia(100%) contrast(200%);
+     height: 15px;
+ }
+ input[type="checkbox"]:not(:checked){
+     filter: sepia(100%) contrast(30%);
+ }
+</code></pre>
+
+h4=. Textarea background color
+
 h3=. 05.05.2021
 
 h4=. Count sentences
