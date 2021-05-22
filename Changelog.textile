@@ -1,3 +1,32 @@
+h3=. 17–21.05.2021
+
+h4=. Readability tests
+
+Thanks to the @odyssey@ gem, I implemented the readability tests, currently: *Flesch reading-ease test* and *SMOG grade*.
+
+bc. @flesch_kincaid_re = Odyssey.flesch_kincaid_re(str, false)
+@smog_grade = Odyssey.smog(str, false)
+    @flesch_kincaid_re_level = case @flesch_kincaid_re
+     when 90..150
+       "Very easy to read (School grade: 5th)"
+     when 80..80
+       "Easy to read (School grade: 6th)"
+     when 70..80
+       "Fairly easy to read (School grade: 7th)"
+     when 60..70
+       "Plain English (School grade: 8th & 9th)"
+     when 50..60
+       "Fairly difficult to read (School grade: 10th to 12th)"
+     when 30..50
+       "Difficult to read (College)"
+     when 10..30
+       "Very difficult to read (College graduate)"
+     when 0..10
+       "Extremely difficult to read. Best understood by university graduates."
+      else
+        "Not available."
+       end
+
 h3=. 06.05.2021
 
 h4=. Styling checkboxes
