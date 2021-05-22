@@ -27,6 +27,13 @@ bc. @flesch_kincaid_re = Odyssey.flesch_kincaid_re(str, false)
         "Not available."
        end
 
+h4=. Font Awesome
+
+Added support for Font Awesome icons, installed them "locally":https://fontawesome.com/how-to-use/on-the-web/setup/hosting-font-awesome-yourself:
+
+bc. #views/header.erb 
+<link href="/css/fontawesome/all.css" rel="stylesheet">
+
 h3=. 06.05.2021
 
 h4=. Styling checkboxes
