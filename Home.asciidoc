@@ -4,9 +4,10 @@ The text_analyzer uses the following:
 * Web framework: Sinatra version 2.1.0
 * Template language to render HTML: Embedded Ruby (ERB)
 * Web server: Puma 5.2.2
+* Deployment option: https://heroku.com[Heroku] version heroku/7.52.0 darwin-x64 node-v12.21.0
 * Internationalization tool: Ruby https://github.com/ruby-i18n/i18n[i18n] version 1.8.10
 * Readability tests: https://github.com/cameronsutter/odyssey[odyssey] version 0.3.2
-* Deployment option: https://heroku.com[Heroku] version heroku/7.52.0 darwin-x64 node-v12.21.0
+* Grammar and spelling checker: LanguageTool by https://rapidapi.com/dnaber/api/languagetool[RapidAPI]
 * Source code stored on: GitHub
 * Background image: beautiful photo from https://unsplash.com/photos/h0Vxgz5tyXA[Unsplash] by Keith Misner (apparently filmed on Canon EOS 5D Mark III)
 * Primary font family: https://en.wikipedia.org/wiki/Monaco_(typeface)[Monaco] by Susan Kare and Kris Holmes
