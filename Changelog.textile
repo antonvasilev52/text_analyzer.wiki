@@ -1,3 +1,46 @@
+h3=. 25.05.2021
+
+h4=. Spellchecker API
+
+For spell checking, I used the *LanguageTool* API from "rapidapi":https://rapidapi.com.
+The first task was pass a variable with the text to be analyzed. In the "rapidapi example":https://rapidapi.com/dnaber/api/languagetool, the text was directly in @request.body@:
+```
+request.body = "text=This%20is%20some%20text&language=fr"
+```
+
+ I changed it to something like this:
+```
+text = "This is a error."
+request.body = "text=#{text}&language=en-US"
+```
+
+@text@ is just @str@ that we determined earlier in the @post '/stats' do@ request: @str = params[:text].to_s@.
+Now, and more importantly, I have to convert the @response.read_body@, which is huge, to some meaningful, easy-to-read strings.
+For this, I need the "Ruby JSON module":https://ruby-doc.org/stdlib-3.0.1/libdoc/json/rdoc/JSON.html.
+```
+require 'json'
+my_hash =  JSON.parse(response.body)
+```
+
+The response body contains an array of "matches". @['matches'][0]@ would be the first error, @['matches'][1]@ would be the second, and so on. So I'll iterate over each of them:
+
+bc. my_hash['matches'].each {|k| 
+puts... #some data to retrieve
+}
+
+To point to the exact word that had an error, I use @'offset'@ and @'length'@ fields from the response:
+
+bc. puts text.slice(k['offset'], k['length'])
+
+P.S. I expected @puts text[k['offset'], k['length']]@ to work in the same way, but this returned an empty string...
+
+Besides English, LanguageTool supports many other languages, so let's try French. I want the language in HTTP requests to be determined by the current locale that a user selected:
+
+bc. @lang = session[:locale]
+request.body = "text=#{@text}&language=#{@lang}"
+
+    
+
 h3=. 17–21.05.2021
 
 h4=. Readability tests
