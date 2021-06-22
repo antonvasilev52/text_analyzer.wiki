@@ -7,6 +7,7 @@ The text_analyzer uses the following:
 * Deployment option: https://heroku.com[Heroku] version heroku/7.52.0 darwin-x64 node-v12.21.0
 * Internationalization tool: Ruby https://github.com/ruby-i18n/i18n[i18n] version 1.8.10
 * Readability tests: https://github.com/cameronsutter/odyssey[odyssey] version 0.3.2
+* Find lemmas: https://github.com/yohasebe/lemmatizer[lemmatizer] by Yoichiro Hasebe, version 0.2.2
 * Grammar and spelling checker: LanguageTool by https://rapidapi.com/dnaber/api/languagetool[RapidAPI]
 * Source code stored on: GitHub
 * Background image: beautiful photo from https://unsplash.com/photos/h0Vxgz5tyXA[Unsplash] by Keith Misner (apparently filmed on Canon EOS 5D Mark III)
