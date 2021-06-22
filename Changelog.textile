@@ -1,3 +1,13 @@
+h3=. 22.06.2021
+
+h4=. Oxford 3000
+
+The next analyzes would be to check the text words for occurences in "Oxford 3000":https://www.oxfordlearnersdictionaries.com/about/oxford3000 list.
+
+For this, we need to find a lemma of each word because the Oxford list does not contain inclinations, plurals and other forms of words.
+To find lemmas, I use "lemmatizer":https://github.com/yohasebe/lemmatizer made by Yoichiro Hasebe.
+
+
 h3=. 25.05.2021
 
 h4=. Spellchecker API
