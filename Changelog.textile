@@ -16,21 +16,28 @@ bc. #hello_world.rb
 require "lemmatizer"
 require './common_words_array'
 
-Lemmatizer contains no or almost no proper nouns. So let's remove those from the Oxford list:
+Now, let's downcase all words and find their lemmas:
 
-bc. uppercase_word_array = word_array.map { |m| m.capitalize }
-no_proper_nouns = uppercase_word_array - $oxford # Remove words like "Bible" and "British"
-
-Now, let's downcase all remaining words and find their lemmas:
-
-bc. lowercase_word_array = no_proper_nouns.map { |m| m.downcase }
+bc. lowercase_word_array = word_array.map { |m| m.downcase }
 lemmas = []
-lem = Lemmatizer.new
 lowercase_word_array.each { |b| lemmas <<  lem.lemma(b)}
 
-The @lemmas@ array now contains 1) lemmas of all words that lemmatizer recognized 2) words in their original forms if lemmatizer did not recongnize them. We can now output the list of all lemmas and words that are not from the Oxford list:
+Let's now create a @common_words@ array, which will contain: 1) all common proper nouns (like *Bible* or *British*), 2) all words that intersect with Oxford 3000 (like "think" or "be"), and 3) all lemmas that intersect with Oxford 3000 (like "are" or "His").
 
-bc. @rare_words = lemmas - $oxford
+bc. common_words = []
+word_array.each { |m| 
+  if $oxford.include?(m)
+    common_words << m
+  elsif $oxford.include?(m.downcase)
+    common_words << m
+  elsif $oxford.include?(lem.lemma(m.downcase))
+    common_words << m
+  end
+} 
+
+We just need now to find the "rare words", that is words not in the @common_words@ list:
+
+bc. @rare_words = word_array- common_words
 
 And also calculate their percentage:
 
