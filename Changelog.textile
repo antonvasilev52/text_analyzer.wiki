@@ -2,11 +2,48 @@ h3=. 22.06.2021
 
 h4=. Oxford 3000
 
-The next analyzes would be to check the text words for occurences in "Oxford 3000":https://www.oxfordlearnersdictionaries.com/about/oxford3000 list.
+Next, let's check the text words for occurrences in "Oxford 3000":https://www.oxfordlearnersdictionaries.com/about/oxford3000 list.
 
 For this, we need to find a lemma of each word because the Oxford list does not contain inclinations, plurals and other forms of words.
 To find lemmas, I use "lemmatizer":https://github.com/yohasebe/lemmatizer made by Yoichiro Hasebe.
 
+bc. #Gemfile
+gem 'lemmatizer'
+
+All 3000 words are stored in a global variable @$oxford@ in a huge array in a separate file. Let's load this file into the main file:
+
+bc. #hello_world.rb
+require "lemmatizer"
+require './common_words_array'
+
+Lemmatizer contains no or almost no proper nouns. So let's remove those from the Oxford list:
+
+bc. uppercase_word_array = word_array.map { |m| m.capitalize }
+no_proper_nouns = uppercase_word_array - $oxford # Remove words like "Bible" and "British"
+
+Now, let's downcase all remaining words and find their lemmas:
+
+bc. lowercase_word_array = no_proper_nouns.map { |m| m.downcase }
+lemmas = []
+lem = Lemmatizer.new
+lowercase_word_array.each { |b| lemmas <<  lem.lemma(b)}
+
+The @lemmas@ array now contains 1) lemmas of all words that lemmatizer recognized 2) words in their original forms if lemmatizer did not recongnize them. We can now output the list of all lemmas and words that are not from the Oxford list:
+
+bc. @rare_words = lemmas - $oxford
+
+And also calculate their percentage:
+
+bc. @rare_part = (@rare_words.length / lemmas.length.to_f * 100).to_i
+
+Final step. If there is at least one "rare" word, show the percentage on the Stats page:
+
+bc. #stats.erb
+ <% if  @rare_words.length > 0 %>
+ <p>Rare words: <%= @rare_part %>%</p>
+ <% else %>
+ <p>All words are from Oxford 3000.</p>
+ <% end %>
 
 h3=. 25.05.2021
 
